@@ -1,0 +1,568 @@
+/* Global reset and box-sizing */
+*{ margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+/* Base font size for rem units */
+html{
+    font-size: 62.5%;
+}
+/* Body styling: font size, line height, colors, background */
+body{
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: #0f172a;
+    background-color: #ffffff;
+    font-family: sans-serif;
+
+}
+/* Container: max width, responsive width, centering */
+.container{
+    max-width: 120rem;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Navigation links: flex layout, no bullets, gap */
+.nav-links{
+    display: flex;
+    list-style: none;
+    gap: 3.5rem;
+}
+/* Navbar flex container: positioning, alignment */
+.nav-flex{
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* Navbar: background, sticky position, border */
+.nav-bar{
+    background-color: white;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+}
+/* Menu button: hidden by default, icon styling */
+.menu-btn{
+    display: none;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: grey;
+    cursor: pointer;
+}
+/* Menu button hover: color change */
+.menu-btn:hover{
+    color: blue;
+}
+/* Header logo wrapper: align icon and text */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+/* Small circular logo mark shown before the name */
+.logo-mark{
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: #007bff;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* Logo hover effect: little movement and color change */
+.logo:hover .logo-mark {
+    transform: scale(1.1) rotate(-5deg);
+    background-color: #0056d6;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+}
+
+/* Logo text hover effect: small shift and accent color */
+.logo:hover strong {
+    color: #0056d6;
+    transform: translateX(2px);
+}
+/* Logo title styling */
+.logo strong {
+    color: #007bff;
+    font-size: 1.5em;
+}
+
+/* Nav links anchor: no decoration, color, size, weight, padding */
+.nav-links a{
+    text-decoration: none;
+    color: #64748b;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 1rem 0;
+    width: 100%;
+    text-align: center;
+}
+/* Nav links hover: color change */
+.nav-links a:hover{
+    color: #10307a;
+}
+
+/* Nav toggle checkbox: hidden */
+#nav-toggle{
+    display: none;
+}
+
+/* Logo text base font size */
+.logo{
+    font-size: 2rem;
+}
+
+/* HERO SECTION - Main landing area with grid layout */
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 8rem;
+    align-items: center;
+    padding: 8rem 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    min-height: 80vh;
+}
+
+.hero h1{
+    font-size: 5.6rem;
+    line-height: 1.2;
+    color: white;
+    margin-bottom: 2rem;
+    font-weight: 900;
+    text-align: left;
+    letter-spacing: -1px;
+}
+
+.hero p{
+    font-size: 1.8rem;
+    color: #e0e0e0;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+}
+
+.btn{
+    display: inline-block;
+    padding: 1.5rem 3.5rem;
+    color: white;
+    text-decoration: none;
+    font-size: 1.6rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary{
+    background-color: #fff;
+    color: #667eea;
+    margin-right: 2rem;
+    font-weight: 700;
+}
+
+.btn-primary:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* Secondary button styling for less prominent action */
+.btn-secondary{
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+}
+
+/* Hover effect for secondary button */
+.btn-secondary:hover{
+    background: white;
+    color: #667eea;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* Remove default button shadow from other interactions */
+.btn:hover{
+    box-shadow: none;
+}
+
+/* Visual card in hero section: glass-like panel */
+.visual-box{
+    border-radius: 3rem;
+    display: flex;
+    height: 40rem;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    font-size: 10rem;
+    color: white;
+    backdrop-filter: none;
+    border: none;
+}
+
+/* Style the image in visual-box to be circular and bigger */
+.visual-box img {
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.3);
+    transition: transform 0.5s ease;
+}
+
+.visual-box img:hover {
+    animation: hero-move 3s ease-in-out;
+}
+
+.visual-box img:active {
+    transform: scale(1.2);
+    transition: transform 0.3s ease;
+}
+
+@keyframes hero-move {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(0, 20px); }
+    40% { transform: translate(-20px, 20px); }
+    60% { transform: translate(-20px, 0); }
+    80% { transform: translate(20px, 0); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Button group spacing */
+.cta-group {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Hero text animation wrapper */
+.hero-text {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hero visual animation on the right side card */
+.hero-visual {
+    animation: slideInRight 0.8s ease-out;
+}
+
+/* ABOUT SECTION - Personal introduction */
+.about {
+    padding: 5rem 0;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 3.6rem;
+    margin-bottom: 2rem;
+    color: #0f172a;
+}
+
+.about p {
+    font-size: 1.8rem;
+    color: #64748b;
+    max-width: 80rem;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* MEDIA QUERIES - Responsive design for mobile */
+@media (max-width: 37.5rem){
+    .menu-btn{
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1100;
+    }
+   
+
+nav .nav-links{
+    display: none;
+}
+
+#nav-toggle:checked ~ nav .nav-links{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    width: 100%;
+    padding: 0.5rem;
+    box-shadow: 0 4px 6px #444444;
+    border-bottom: 1px solid #eee;
+}
+
+.hero{
+    grid-template-columns: 1fr;
+    text-align: left;
+    min-height: auto;
+    padding: 5rem 0;
+}
+
+.hero h1{
+    font-size: 3.2rem;
+    text-align: left;
+}
+
+.cta-group {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.btn-primary {
+    margin-right: 0;
+}
+
+}
+
+/* SKILLS SECTION - Showcase of abilities */
+.skills {
+    padding: 8rem 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+}
+
+.skills h2 {
+    text-align: center;
+    font-size: 4.2rem;
+    margin-bottom: 5rem;
+    color: white;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    gap: 3rem;
+}
+
+.skill-item {
+    text-align: center;
+    padding: 4rem 3rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.skill-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: #667eea;
+}
+
+/* Skill item icon: size, color, margin */
+.skill-item i {
+    font-size: 5rem;
+    color: #667eea;
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.skill-item:hover i {
+    transform: scale(1.15);
+}
+
+/* Skill item title: size, margin, color */
+.skill-item h3 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+
+/* Skill item description: color */
+.skill-item p {
+    color: #64748b;
+}
+
+/* EXPERIENCE SECTION - Professional background */
+.experience {
+    padding: 5rem 0;
+    background-color: #f8f9fa;
+}
+
+/* Experience section heading style */
+.experience h2 {
+    text-align: center;
+    font-size: 3.8rem;
+    margin-bottom: 4rem;
+    color: #0f172a;
+    position: relative;
+}
+
+/* Decorative accent line under the experience heading */
+.experience h2::after {
+    content: "";
+    display: block;
+    width: 8rem;
+    height: 0.4rem;
+    background: linear-gradient(135deg, #667eea, #a855f7);
+    margin: 2rem auto 0;
+    border-radius: 999px;
+}
+
+/* Experience card styling: soft gradient, shadow, and rounded corners */
+.experience-item {
+    max-width: 60rem;
+    margin: 0 auto 4rem;
+    padding: 3rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(249,250,251,0.98));
+    border-radius: 2rem;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(102, 126, 234, 0.14);
+}
+
+/* Heading inside the experience card */
+.experience-item h3 {
+    font-size: 2.6rem;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+/* Reset list styles for the experience details */
+.experience-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/* Individual experience bullets: spacing and text styling */
+.experience-list li {
+    font-size: 1.8rem;
+    color: #475569;
+    margin-bottom: 1rem;
+    padding-left: 3.5rem;
+    position: relative;
+    line-height: 1.8;
+}
+
+/* Visual bullet marker for experience list items */
+.experience-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #a855f7);
+    box-shadow: 0 0 0 5px rgba(102, 126, 234, 0.12);
+}
+
+/* CONTACT SECTION - Contact form and info */
+.contact {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Contact heading styling */
+.contact h2 {
+    text-align: center;
+    font-size: 3.6rem;
+    margin-bottom: 4rem;
+    color: white;
+}
+
+/* Contact form card styling */
+.contact form {
+    background: rgba(255,255,255,0.96);
+    padding: 3rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    max-width: 50rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Form field input styles */
+.contact input,
+.contact textarea {
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    font-size: 1.6rem;
+}
+
+/* Contact message textarea sizing */
+.contact textarea {
+    resize: vertical;
+    min-height: 15rem;
+}
+
+/* Contact form button alignment */
+.contact button {
+    align-self: flex-start;
+}
+
+/* FOOTER - Site footer with copyright and social links */
+.footer {
+    background-color: #0f172a;
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.social-links a {
+    color: white;
+    font-size: 2rem;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #007bff;
+}
